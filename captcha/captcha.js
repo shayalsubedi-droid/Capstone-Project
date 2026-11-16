@@ -29,14 +29,15 @@ function printmsg() {
 
     // Check whether the input is equal
     // to generated captcha or not
-    if (usr_input == captcha.innerHTML) {
+    if (usr_input !== captcha.innerHTML) {
         let s = document.getElementById("key")
-            .innerHTML = "Sucess";
+            .innerHTML = "Invalid Input. Try again.";
+			event.preventDefault();
         generate();
     }
     else {
         let s = document.getElementById("key")
-            .innerHTML = "Invalid input. Try again.";
+            .innerHTML = "Success";
         generate();
     }
 }
