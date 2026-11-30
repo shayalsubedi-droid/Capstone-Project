@@ -1,6 +1,6 @@
 #image{
     margin-top: 10px;
-    width: 60px;;
+    width: 80px;;
     padding: 20px;
     font-weight: 400;
     padding-bottom: 0px;
@@ -9,7 +9,7 @@
     text-decoration:line-through;
     font-style: italic;
     font-size: x-large;
-    border: red 4px solid;
+    border: #bb1d40 4px solid;
     margin-left: 10px;
     
 }
@@ -30,5 +30,5 @@ input{
 #btn{
     color: white;
     margin: 10px;
-    background-color: black;
+    background-color: #8C1D40;
 }

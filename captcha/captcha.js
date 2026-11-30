@@ -31,7 +31,7 @@ function printmsg() {
     // to generated captcha or not
     if (usr_input !== captcha.innerHTML) {
         let s = document.getElementById("key")
-            .innerHTML = "Invalid Input. Try again.";
+            .innerHTML = "Error, captcha code is incorrect. Enter the correct captcha code or try again.";
 			event.preventDefault();
         generate();
     }
