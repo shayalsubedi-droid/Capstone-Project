@@ -19,24 +19,8 @@ function generate() {
             Math.random() * randomchar.length)
     }
 
-    // Store generated input
+    // Store generated input. Now uses textContent instead of innerHTML. This fixes security issues.
     captcha.textContent = uniquechar;
-}
-
-
-function ErrorMsg() {
-  // create a new div element
-  const newDiv = document.createElement("div");
-
-  // and give it some content
-  const newContent = document.createTextNode("Error, wrong captcha code. Please enter a captcha code or try again.");
-
-  // add the text node to the newly created div
-  newDiv.appendChild(newContent);
-
-  // add the newly created element and its content into the DOM
-  const currentDiv = document.getElementById("div1");
-  document.body.insertBefore(newDiv, currentDiv);
 }
 
 
@@ -48,7 +32,7 @@ function printmsg() {
     // to generated captcha or not
     if (usr_input !== captcha.textContent) {
         let s = document.getElementById("key")
-            ErrorMsg();
+            .textContent = 'Error, wrong captcha code. Please enter a captcha code or try again.';
 			event.preventDefault();
         generate();
     }
