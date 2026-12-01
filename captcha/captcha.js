@@ -20,8 +20,25 @@ function generate() {
     }
 
     // Store generated input
-    captcha.innerHTML = uniquechar;
+    captcha.textContent = uniquechar;
 }
+
+
+function ErrorMsg() {
+  // create a new div element
+  const newDiv = document.createElement("div");
+
+  // and give it some content
+  const newContent = document.createTextNode("Error, wrong captcha code. Please enter a captcha code or try again.");
+
+  // add the text node to the newly created div
+  newDiv.appendChild(newContent);
+
+  // add the newly created element and its content into the DOM
+  const currentDiv = document.getElementById("div1");
+  document.body.insertBefore(newDiv, currentDiv);
+}
+
 
 function printmsg() {
     const usr_input = document
@@ -29,15 +46,14 @@ function printmsg() {
 
     // Check whether the input is equal
     // to generated captcha or not
-    if (usr_input !== captcha.innerHTML) {
+    if (usr_input !== captcha.textContent) {
         let s = document.getElementById("key")
-            .innerHTML = "Error, captcha code is incorrect. Enter the correct captcha code or try again.";
+            ErrorMsg();
 			event.preventDefault();
         generate();
     }
     else {
         let s = document.getElementById("key")
-            .innerHTML = "Success";
         generate();
     }
 }
