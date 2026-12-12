@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSCC Union Cafe - Customer Feedback</title>
+  <style>
+    :root {
+      --primary: #8C1D40;
+      --primary-dark: #68132e;
+      --bg-color: #f3f4f6;
+      --card-bg: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --border-color: #e5e7eb;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+      color: var(--text-main);
+      margin: 0;
+      padding: 25px 15px;
+      line-height: 1.5;
+    }
+
+    .nav {
+      max-width: 720px;
+      margin: 0 auto 20px auto;
+      background: var(--card-bg);
+      padding: 12px 20px;
+      border-radius: 50px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 6px 14px;
+      border-radius: 20px;
+      transition: all 0.2s ease;
+    }
+
+    .nav a:hover,
+    .nav a.active {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 35px 40px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .logo-circle {
+      width: 68px;
+      height: 68px;
+      background-color: #fdf2f4;
+      border: 2px solid var(--primary);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 10px rgba(140, 29, 64, 0.12);
+    }
+
+    h1 {
+      color: var(--primary);
+      margin: 0;
+      font-size: 1.9rem;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      margin: 5px 0 0 0;
+      font-size: 1rem;
+    }
+
+    .cafe-info {
+      background: #fdf8f9;
+      border: 1px solid #f3d8df;
+      border-left: 5px solid var(--primary);
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+    }
+
+    .cafe-info h3 {
+      margin: 0 0 10px 0;
+      color: var(--primary);
+      font-size: 1.15rem;
+    }
+
+    .hours-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+      background: #ffffff;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .hours-grid div {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .menu-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      font-size: 0.9rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .menu-table th,
+    .menu-table td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .menu-table th {
+      background-color: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0.5px;
+    }
+
+    .station-row td {
+      background-color: #f3f4f6;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 8px 14px;
+    }
+
+    .menu-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .item-check {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      vertical-align: middle;
+    }
+
+    .price {
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .badge {
+      background-color: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fde68a;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .total-bar {
+      margin-top: 14px;
+      padding: 12px 16px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+
+    .total-amount {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .form-section-title {
+      font-size: 1.2rem;
+      color: var(--text-main);
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #374151;
+      font-size: 0.95rem;
+    }
+
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      box-sizing: border-box;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background-color: #f9fafb;
+      transition: all 0.2s ease;
+    }
+
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(140, 29, 64, 0.12);
+    }
+
+    button {
+      width: 100%;
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      box-shadow: 0 4px 6px rgba(140, 29, 64, 0.2);
+    }
+
+    button:hover {
+      background-color: var(--primary-dark);
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+    .success-msg {
+      margin-top: 18px;
+      padding: 14px;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 600;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="nav">
+    <a href="index.html" class="active">Info and Feedback Form</a>
+    <a href="cyber.html">Cyber Security</a>
+    <a href="ims.html">IMS</a>
+  </div>
+
+  <div class="container">
+    <div class="header">
+      <div class="logo-circle">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#8C1D40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+          <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+          <line x1="6" y1="2" x2="6" y2="4"></line>
+          <line x1="10" y1="2" x2="10" y2="4"></line>
+          <line x1="14" y1="2" x2="14" y2="4"></line>
+        </svg>
+      </div>
+      <h1>CSCC Union Cafe</h1>
+      <p class="subtitle">Campus Dining • Coffee Bar • Student Feedback Portal</p>
+    </div>
+
+    <!-- Total Calculator & Menu -->
+    <div class="cafe-info">
+      <h3>Hours & Campus Favorites</h3>
+
+      <div class="hours-grid">
+        <div><strong>Mon – Thu:</strong> 7:30 AM – 4:00 PM</div>
+        <div><strong>Friday:</strong> 7:30 AM – 2:00 PM</div>
+      </div>
+
+      <table class="menu-table">
+        <thead>
+          <tr>
+            <th style="width: 36px;">Add</th>
+            <th>Popular Item</th>
+            <th>Details</th>
+            <th>Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="station-row">
+            <td colspan="4">Coffee & Espresso Bar</td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="item-check" data-name="Iced Caramel Macchiato" data-price="4.50"></td>
+            <td><strong>Iced Caramel Macchiato</strong> <span class="badge">Top Pick</span></td>
+            <td>Rich espresso, vanilla syrup, cold milk & caramel drizzle</td>
+            <td class="price">$4.50</td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="item-check" data-name="Union House Drip Coffee" data-price="2.50"></td>
+            <td><strong>Union House Drip Coffee</strong></td>
+            <td>Freshly brewed medium or dark roast</td>
+            <td class="price">$2.50</td>
+          </tr>
+
+          <tr class="station-row">
+            <td colspan="4">The Met Grill</td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="item-check" data-name="Crispy Chicken Tenders & Fries" data-price="7.95"></td>
+            <td><strong>Crispy Chicken Tenders & Fries</strong> <span class="badge">Famous</span></td>
+            <td>Golden hand-breaded chicken strips with seasoned fries</td>
+            <td class="price">$7.95</td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="item-check" data-name="Classic Bacon Cheeseburger" data-price="7.50"></td>
+            <td><strong>Classic Bacon Cheeseburger</strong></td>
+            <td>Grilled beef patty, cheddar, crispy bacon, lettuce & tomato</td>
+            <td class="price">$7.50</td>
+          </tr>
+
+          <tr class="station-row">
+            <td colspan="4">Asian Kitchen</td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="item-check" data-name="Orange Chicken Bowl" data-price="8.25"></td>
+            <td><strong>Orange Chicken Bowl</strong> <span class="badge">Favorite</span></td>
+            <td>Sweet & tangy glazed chicken over steamed jasmine rice</td>
+            <td class="price">$8.25</td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="item-check" data-name="Chicken Lo Mein & Egg Roll" data-price="8.50"></td>
+            <td><strong>Chicken Lo Mein & Egg Roll</strong></td>
+            <td>Stir-fried noodles with vegetables, chicken & a crispy roll</td>
+            <td class="price">$8.50</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="total-bar">
+        <span id="selectedSummary">Selected items: None</span>
+        <span class="total-amount" id="totalPrice">$0.00</span>
+      </div>
+    </div>
+
+    <!-- Feedback Form -->
+    <div class="form-section-title">Share Your Experience</div>
+    <form id="feedbackForm">
+      <div class="form-group">
+        <label for="station">1. Which station did you visit today?</label>
+        <select id="station" name="station" required>
+          <option value="">-- Select a station --</option>
+          <option value="Coffee Bar">Coffee & Espresso Bar</option>
+          <option value="The Met Grill">The Met Grill</option>
+          <option value="Asian Kitchen">Asian Kitchen</option>
+          <option value="Multiple / Other">Multiple Stations / Grab & Go</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="rating">2. How would you rate your overall experience?</label>
+        <select id="rating" name="rating" required>
+          <option value="">-- Select a rating --</option>
+          <option value="5">5 - Excellent</option>
+          <option value="4">4 - Good</option>
+          <option value="3">3 - Average</option>
+          <option value="2">2 - Bad</option>
+          <option value="1">1 - Terrible</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="foodQuality">3. How was the food or drink quality?</label>
+        <select id="foodQuality" name="foodQuality" required>
+          <option value="">-- Select an option --</option>
+          <option value="Excellent">Fresh & Delicious</option>
+          <option value="Acceptable">Average</option>
+          <option value="Needs Improvement">Needs Improvement</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="serviceSpeed">4. How was the speed of service?</label>
+        <select id="serviceSpeed" name="serviceSpeed" required>
+          <option value="">-- Select an option --</option>
+          <option value="Fast">Fast & Efficient</option>
+          <option value="Moderate">Moderate</option>
+          <option value="Slow">Slow</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="comments">5. Additional Comments or Menu Suggestions:</label>
+        <textarea id="comments" name="comments" rows="4" placeholder="Tell us what you ordered or how we can improve..."></textarea>
+      </div>
+
+      <button type="submit">Submit Feedback</button>
+      <div id="statusMessage" class="success-msg">Thank you! Your feedback has been recorded.</div>
+    </form>
+  </div>
+
+  <script>
+    const checkboxes = document.querySelectorAll('.item-check');
+    const totalPriceEl = document.getElementById('totalPrice');
+    const summaryEl = document.getElementById('selectedSummary');
+
+    function updateMenuTotal() {
+      let total = 0;
+      const selectedItems = [];
+
+      checkboxes.forEach((checkbox) => {
+        if (checkbox.checked) {
+          total += parseFloat(checkbox.dataset.price);
+          selectedItems.push(checkbox.dataset.name);
+        }
+      });
+
+      totalPriceEl.textContent = `$${total.toFixed(2)}`;
+      summaryEl.textContent = selectedItems.length > 0
+        ? `Selected items: ${selectedItems.join(', ')}`
+        : 'Selected items: None';
+    }
+
+    checkboxes.forEach((checkbox) => {
+      checkbox.addEventListener('change', updateMenuTotal);
+    });
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
