@@ -4,6 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CSCC Union Cafe - Customer Feedback</title>
+  <link rel="stylesheet" 
+    href="captcha/captcha.css">
+    <link rel="stylesheet" href=
+"https://use.fontawesome.com/releases/v5.15.3/css/all.css"
+        integrity=
+"sha384-SZXxX4whJ79/gErwcOYf+zWLeJdY/qpuqC4cAa9rOGUstPomtqpuNWT9wdPEn2fk"
+        crossorigin="anonymous">
+  <script src="captcha/captcha.js"></script>
   <style>
     :root {
       --primary: #8C1D40;
@@ -435,9 +443,26 @@
         <label for="comments">5. Additional Comments or Menu Suggestions:</label>
         <textarea id="comments" name="comments" rows="4" placeholder="Tell us what you ordered or how we can improve..."></textarea>
       </div>
+<body onload="generate()">
+    <div id="user-input" class="inline">
+        <input type="text" 
+               id="submit" 
+               placeholder="Captcha code" />
+    </div>
 
-      <button type="submit">Submit Feedback</button>
-      <div id="statusMessage" class="success-msg">Thank you! Your feedback has been recorded.</div>
+    <div class="inline" onclick="generate()">
+        <i class="fas fa-sync"></i>
+    </div>
+
+    <div id="image" 
+         class="inline" 
+         selectable="False">
+    </div>
+    <p id="key"></p>
+      <button type="submit" id="btn" onclick="printmsg()">Submit Feedback</button>
+      <div id="statusMessage" class="success-msg">Feedback recorded successfully!</div>
+    </form>
+  </div>
     </form>
   </div>
 
