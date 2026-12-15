@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSCC Union Cafe - Feedback Dashboard</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f9;
+        color: #333;
+        margin: 0;
+        padding: 20px;
+      }
+
+      .nav {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      .nav a {
+        margin: 0 10px;
+        text-decoration: none;
+        color: #8c1d40;
+        font-weight: bold;
+      }
+      .nav a:hover {
+        text-decoration: underline;
+      }
+
+      .container {
+        max-width: 950px;
+        margin: 0 auto;
+        background: #ffffff;
+        padding: 25px 30px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        color: #8c1d40;
+        text-align: center;
+        margin-bottom: 5px;
+      }
+      h2 {
+        color: #8c1d40;
+        font-size: 1.1rem;
+        margin-top: 0;
+      }
+      .subtitle {
+        text-align: center;
+        color: #666;
+        margin-bottom: 20px;
+      }
+
+      button {
+        background-color: #8c1d40;
+        color: #fff;
+        border: none;
+        padding: 9px 14px;
+        font-weight: bold;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      button:hover {
+        background-color: #6b1430;
+      }
+      .toolbar {
+        text-align: right;
+        margin-bottom: 15px;
+      }
+
+      .demo-note {
+        background: #fff7d6;
+        padding: 10px;
+        border-radius: 4px;
+        margin-bottom: 15px;
+        display: none;
+      }
+      .empty-msg {
+        text-align: center;
+        color: #777;
+        padding: 30px;
+        background: #f4f6f9;
+        border-radius: 6px;
+        display: none;
+      }
+      .chart-error {
+        background: #fdecea;
+        color: #8a1f11;
+        padding: 10px;
+        border-radius: 4px;
+        margin-bottom: 15px;
+        display: none;
+      }
+
+      .cards {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+      .card {
+        flex: 1;
+        min-width: 150px;
+        background: #f4f6f9;
+        border-left: 4px solid #8c1d40;
+        padding: 12px 15px;
+        border-radius: 4px;
+      }
+      .card .number {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: #8c1d40;
+      }
+      .card .label {
+        font-size: 0.85rem;
+        color: #666;
+      }
+
+      .insights {
+        background: #f4f6f9;
+        padding: 10px 20px 10px 35px;
+        border-radius: 4px;
+        margin-bottom: 25px;
+        line-height: 1.6;
+      }
+
+      .charts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+        gap: 20px;
+        margin-bottom: 25px;
+      }
+      .chart-card {
+        border: 1px solid #e3e6ea;
+        border-radius: 6px;
+        padding: 15px;
+      }
+      .chart-box {
+        position: relative;
+        height: 260px;
+      }
+
+      select {
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        margin-bottom: 10px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.88rem;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 8px;
+        border-bottom: 1px solid #ddd;
+      }
+      th {
+        background-color: #f4f6f9;
+        color: #8c1d40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="nav">
+      <a href="index.html">Feedback Form </a> |
+      <a href="cyber.html">Cyber Security </a> | <a href="ims.html">IMS </a> |
+      <a href="dashboard.html">Dashboard </a>
+    </div>
+
+    <div class="container">
+      <h1>CSCC Union Cafe</h1>
+      <p class="subtitle">Customer Feedback Dashboard</p>
+
+      <div class="toolbar">
+        <button id="demoButton">View demo data</button>
+      </div>
+
+      <p class="demo-note" id="demoNote">
+        Demo mode: these responses are made-up samples, not real customers.
+      </p>
+      <p class="chart-error" id="chartError">
+        The charts could not load. Check your internet connection and refresh
+        the page.
+      </p>
+      <p class="empty-msg" id="emptyMsg">
+        No feedback saved yet. Submit a response on the Feedback Form page.
+      </p>
+
+      <div id="dashboard">
+        <div class="cards">
+          <div class="card">
+            <div class="number" id="totalCount">0</div>
+            <div class="label">Total responses</div>
+          </div>
+          <div class="card">
+            <div class="number" id="avgRating">0</div>
+            <div class="label">Average rating (out of 5)</div>
+          </div>
+          <div class="card">
+            <div class="number" id="percentPositive">0%</div>
+            <div class="label">Rated 4 or 5</div>
+          </div>
+          <div class="card">
+            <div class="number" id="percentFast">0%</div>
+            <div class="label">Service rated Fast</div>
+          </div>
+        </div>
+
+        <h2>Key insights</h2>
+        <ul class="insights" id="insightList"></ul>
+
+        <div class="charts">
+          <div class="chart-card">
+            <h2>Overall experience</h2>
+            <div class="chart-box"><canvas id="ratingChart"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h2>Average rating by day</h2>
+            <div class="chart-box"><canvas id="trendChart"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h2>Food quality</h2>
+            <div class="chart-box"><canvas id="foodChart"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h2>Speed of service</h2>
+            <div class="chart-box"><canvas id="speedChart"></canvas></div>
+          </div>
+        </div>
+
+        <h2>Customer responses</h2>
+        <select id="ratingFilter">
+          <option value="">All ratings</option>
+          <option value="5">5 stars</option>
+          <option value="4">4 stars</option>
+          <option value="3">3 stars</option>
+          <option value="2">2 stars</option>
+          <option value="1">1 star</option>
+        </select>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Rating</th>
+              <th>Food</th>
+              <th>Service</th>
+              <th>Comment</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      var STORAGE_KEY = "cafeFeedback";
+      var showingDemo = false;
+      var charts = {};
+
+      var ratingLabels = {
+        1: "1 - Terrible",
+        2: "2 - Bad",
+        3: "3 - Average",
+        4: "4 - Good",
+        5: "5 - Excellent",
+      };
+      var foodLabels = {
+        Excellent: "Fresh & Good",
+        Acceptable: "Average",
+        "Needs Improvement": "Needs Improvement",
+      };
+      var speedLabels = { Fast: "Fast", Moderate: "Moderate", Slow: "Slow" };
+
+      var ratingColors = [
+        "#c0392b",
+        "#e67e22",
+        "#f0b429",
+        "#7cb342",
+        "#2e8b57",
+      ];
+      var goodToBadColors = ["#2e8b57", "#f0b429", "#c0392b"];
+
+      var demoData = [
+        {
+          rating: 3,
+          foodQuality: "Acceptable",
+          serviceSpeed: "Moderate",
+          comments: "Okay, but crowded at noon.",
+          timestamp: "2026-11-25T12:20:00",
+        },
+        {
+          rating: 2,
+          foodQuality: "Needs Improvement",
+          serviceSpeed: "Slow",
+          comments: "Only one register was open.",
+          timestamp: "2026-11-25T13:05:00",
+        },
+        {
+          rating: 3,
+          foodQuality: "Acceptable",
+          serviceSpeed: "Moderate",
+          comments: "",
+          timestamp: "2026-11-26T11:10:00",
+        },
+        {
+          rating: 4,
+          foodQuality: "Excellent",
+          serviceSpeed: "Fast",
+          comments: "Clean seating area.",
+          timestamp: "2026-11-26T14:30:00",
+        },
+        {
+          rating: 3,
+          foodQuality: "Acceptable",
+          serviceSpeed: "Slow",
+          comments: "Long line after class.",
+          timestamp: "2026-11-27T12:45:00",
+        },
+        {
+          rating: 5,
+          foodQuality: "Excellent",
+          serviceSpeed: "Fast",
+          comments: "Great coffee and a quick line.",
+          timestamp: "2026-11-28T09:15:00",
+        },
+        {
+          rating: 4,
+          foodQuality: "Excellent",
+          serviceSpeed: "Moderate",
+          comments: "The sandwich was fresh.",
+          timestamp: "2026-11-28T12:30:00",
+        },
+        {
+          rating: 3,
+          foodQuality: "Acceptable",
+          serviceSpeed: "Slow",
+          comments: "Wait was longer than expected.",
+          timestamp: "2026-11-29T11:45:00",
+        },
+        {
+          rating: 5,
+          foodQuality: "Excellent",
+          serviceSpeed: "Fast",
+          comments: "Love the new breakfast items.",
+          timestamp: "2026-11-29T08:20:00",
+        },
+        {
+          rating: 2,
+          foodQuality: "Needs Improvement",
+          serviceSpeed: "Slow",
+          comments: "Fries were cold.",
+          timestamp: "2026-11-30T13:10:00",
+        },
+        {
+          rating: 4,
+          foodQuality: "Acceptable",
+          serviceSpeed: "Fast",
+          comments: "",
+          timestamp: "2026-11-30T14:00:00",
+        },
+        {
+          rating: 5,
+          foodQuality: "Excellent",
+          serviceSpeed: "Fast",
+          comments: "Staff were friendly.",
+          timestamp: "2026-12-01T10:05:00",
+        },
+        {
+          rating: 4,
+          foodQuality: "Excellent",
+          serviceSpeed: "Fast",
+          comments: "Smoothies are great.",
+          timestamp: "2026-12-01T12:40:00",
+        },
+        {
+          rating: 1,
+          foodQuality: "Needs Improvement",
+          serviceSpeed: "Slow",
+          comments: "Order was wrong and took 20 minutes.",
+          timestamp: "2026-12-02T12:15:00",
+        },
+        {
+          rating: 4,
+          foodQuality: "Excellent",
+          serviceSpeed: "Fast",
+          comments: "Good prices for students.",
+          timestamp: "2026-12-02T15:30:00",
+        },
+      ];
+
+      function getData() {
+        if (showingDemo) {
+          return demoData;
+        }
+        var saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          return JSON.parse(saved);
+        }
+        return [];
+      }
+
+      function countMatches(data, field, value) {
+        var count = 0;
+        for (var i = 0; i < data.length; i++) {
+          if (String(data[i][field]) === value) {
+            count++;
+          }
+        }
+        return count;
+      }
+
+      function toPercent(part, total) {
+        if (total === 0) {
+          return 0;
+        }
+        return Math.round((part / total) * 100);
+      }
+
+      function getCounts(data, field, labels) {
+        var counts = [];
+        for (var key in labels) {
+          counts.push(countMatches(data, field, key));
+        }
+        return counts;
+      }
+
+      function getLabelText(labels) {
+        var names = [];
+        for (var key in labels) {
+          names.push(labels[key]);
+        }
+        return names;
+      }
+
+      function makeChart(canvasId, config) {
+        if (charts[canvasId]) {
+          charts[canvasId].destroy();
+        }
+        charts[canvasId] = new Chart(document.getElementById(canvasId), config);
+      }
+
+      function drawRatingChart(data) {
+        makeChart("ratingChart", {
+          type: "bar",
+          data: {
+            labels: getLabelText(ratingLabels),
+            datasets: [
+              {
+                label: "Responses",
+                data: getCounts(data, "rating", ratingLabels),
+                backgroundColor: ratingColors,
+                borderRadius: 4,
+              },
+            ],
+          },
+          options: {
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } },
+          },
+        });
+      }
+
+      function drawDonutChart(canvasId, labels, field, data) {
+        makeChart(canvasId, {
+          type: "doughnut",
+          data: {
+            labels: getLabelText(labels),
+            datasets: [
+              {
+                data: getCounts(data, field, labels),
+                backgroundColor: goodToBadColors,
+              },
+            ],
+          },
+          options: {
+            maintainAspectRatio: false,
+            plugins: { legend: { position: "bottom" } },
+          },
+        });
+      }
+
+      function drawTrendChart(data) {
+        var sorted = data.slice().sort(function (a, b) {
+          return new Date(a.timestamp) - new Date(b.timestamp);
+        });
+
+        var days = [];
+        var totals = {};
+        var counts = {};
+
+        for (var i = 0; i < sorted.length; i++) {
+          var day = new Date(sorted[i].timestamp).toLocaleDateString();
+          if (!totals[day]) {
+            days.push(day);
+            totals[day] = 0;
+            counts[day] = 0;
+          }
+          totals[day] += Number(sorted[i].rating);
+          counts[day]++;
+        }
+
+        var averages = [];
+        for (var j = 0; j < days.length; j++) {
+          averages.push((totals[days[j]] / counts[days[j]]).toFixed(1));
+        }
+
+        makeChart("trendChart", {
+          type: "line",
+          data: {
+            labels: days,
+            datasets: [
+              {
+                label: "Average rating",
+                data: averages,
+                borderColor: "#8C1D40",
+                backgroundColor: "rgba(140, 29, 64, 0.15)",
+                fill: true,
+                tension: 0.3,
+                pointRadius: 5,
+              },
+            ],
+          },
+          options: {
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { min: 1, max: 5, ticks: { stepSize: 1 } } },
+          },
+        });
+      }
+
+      function showInsights(data) {
+        var list = document.getElementById("insightList");
+        list.textContent = "";
+        var total = data.length;
+
+        var lowRatings =
+          countMatches(data, "rating", "1") + countMatches(data, "rating", "2");
+        var slowService = countMatches(data, "serviceSpeed", "Slow");
+        var goodFood = countMatches(data, "foodQuality", "Excellent");
+
+        var lines = [
+          toPercent(goodFood, total) +
+            "% of customers said the food was Fresh & Good.",
+          toPercent(slowService, total) +
+            "% of customers said service was Slow.",
+          toPercent(lowRatings, total) +
+            "% of customers gave a low overall rating (1 or 2).",
+        ];
+
+        for (var i = 0; i < lines.length; i++) {
+          var item = document.createElement("li");
+          item.textContent = lines[i];
+          list.appendChild(item);
+        }
+      }
+
+      function showTable(data) {
+        var filter = document.getElementById("ratingFilter").value;
+        var body = document.getElementById("tableBody");
+        body.textContent = "";
+
+        for (var i = data.length - 1; i >= 0; i--) {
+          var d = data[i];
+          if (filter !== "" && String(d.rating) !== filter) {
+            continue;
+          }
+
+          var foodText = foodLabels[d.foodQuality] || d.foodQuality;
+          var commentText = d.comments || "(no comment)";
+          var cells = [
+            new Date(d.timestamp).toLocaleString(),
+            d.rating,
+            foodText,
+            d.serviceSpeed,
+            commentText,
+          ];
+
+          var row = document.createElement("tr");
+          for (var j = 0; j < cells.length; j++) {
+            var cell = document.createElement("td");
+            cell.textContent = cells[j];
+            row.appendChild(cell);
+          }
+          body.appendChild(row);
+        }
+      }
+
+      function showDashboard() {
+        var data = getData();
+        var total = data.length;
+
+        document.getElementById("demoNote").style.display = showingDemo
+          ? "block"
+          : "none";
+        document.getElementById("emptyMsg").style.display =
+          total === 0 ? "block" : "none";
+        document.getElementById("dashboard").style.display =
+          total === 0 ? "none" : "block";
+        document.getElementById("demoButton").textContent = showingDemo
+          ? "Back to live data"
+          : "View demo data";
+
+        if (total === 0) {
+          return;
+        }
+
+        var sum = 0;
+        for (var i = 0; i < total; i++) {
+          sum = sum + Number(data[i].rating);
+        }
+        var positive =
+          countMatches(data, "rating", "4") + countMatches(data, "rating", "5");
+
+        document.getElementById("totalCount").textContent = total;
+        document.getElementById("avgRating").textContent = (
+          sum / total
+        ).toFixed(1);
+        document.getElementById("percentPositive").textContent =
+          toPercent(positive, total) + "%";
+        document.getElementById("percentFast").textContent =
+          toPercent(countMatches(data, "serviceSpeed", "Fast"), total) + "%";
+
+        showInsights(data);
+        showTable(data);
+
+        if (typeof Chart === "undefined") {
+          document.getElementById("chartError").style.display = "block";
+          return;
+        }
+
+        drawRatingChart(data);
+        drawTrendChart(data);
+        drawDonutChart("foodChart", foodLabels, "foodQuality", data);
+        drawDonutChart("speedChart", speedLabels, "serviceSpeed", data);
+      }
+
+      document
+        .getElementById("demoButton")
+        .addEventListener("click", function () {
+          showingDemo = !showingDemo;
+          showDashboard();
+        });
+
+      document
+        .getElementById("ratingFilter")
+        .addEventListener("change", function () {
+          showTable(getData());
+        });
+
+      showDashboard();
+    </script>
+  </body>
+</html>
